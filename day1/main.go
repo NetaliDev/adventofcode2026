@@ -2,6 +2,7 @@ package main
 
 import (
 	"cmp"
+	"fmt"
 	"os"
 	"slices"
 	"strconv"
@@ -42,5 +43,5 @@ func main() {
 		return cmp.Compare(indexes[b], indexes[a])
 	})
 
-	println(keys[0] * keys[1] * keys[2])
+	fmt.Println(keys[0] * keys[1] * keys[2])
 }
