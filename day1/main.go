@@ -44,4 +44,10 @@ func main() {
 	})
 
 	fmt.Println(keys[0] * keys[1] * keys[2])
+
+	slices.SortFunc(keys, func(a, b int) int {
+		return cmp.Compare(indexes[a], indexes[b])
+	})
+
+	fmt.Println(keys[0] * keys[1] * keys[2])
 }
