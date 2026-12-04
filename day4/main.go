@@ -8,7 +8,7 @@ import (
 
 const alphabet = "rgbyvo?"
 
-func minLength(barcode string) int {
+func minLength(barcode string) (int, string) {
 	barcodeLength := len(barcode)
 	for k := 1; k <= barcodeLength; k++ {
 		modMap := make(map[int]rune)
@@ -29,11 +29,20 @@ func minLength(barcode string) int {
 		}
 
 		if !skip {
-			return k
+			var builder strings.Builder
+			for i := 0; i < k; i++ {
+				value := modMap[i]
+				if value == 0 {
+					builder.WriteRune('x')
+				} else {
+					builder.WriteRune(value)
+				}
+			}
+			return k, builder.String()
 		}
 	}
 
-	return 0
+	return 0, ""
 }
 
 func main() {
@@ -65,10 +74,15 @@ func main() {
 
 	for _, line := range lines {
 		builder.WriteString(line)
-		lineLength := minLength(line)
+		lineLength, example := minLength(line)
 		sum += lineLength
+		fmt.Println(line)
+		fmt.Println(example)
 	}
 
+	fmt.Println()
 	fmt.Println(sum)
-	fmt.Println(minLength(builder.String()))
+	partTwoLength, partTwoExample := minLength(builder.String())
+	fmt.Println(partTwoLength)
+	fmt.Println(partTwoExample)
 }
